@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052554-82BB-FaustSpectralInvariantsOddRegularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd period $q=2m+1>3$, every nonzero point of the specialized spectral-invariant zero set $V(I')$ is regular. Equivalently, for every $u\\in\\mathbb{C}^m\\setminus\\{0\\}$ at which the $m$ generators $p'_1,\\ldots,p'_m$ vanish, $$\\det\\!\\left(\\frac{\\partial p'_k}{\\partial u_j}(u)\\right)_{1\\le k,j\\le m}\\ne 0.$$",
+          "title": "Regularity of Nonzero Odd-Period Spectral-Invariant Points (Faust et al., Conjecture 3)",
+          "value": "This clause asks whether each nonzero antisymmetric potential Floquet isospectral to zero gives a simple root of the specialized spectral-invariant equations in odd periods."
+        },
+        "zh": {
+          "statement": "对每个奇数周期 $q=2m+1>3$，专化谱不变量理想的零点集 $V(I')$ 中每个非零点都是正则点。等价地，对任意使 $m$ 个生成元 $p'_1,\\ldots,p'_m$ 同时为零的 $u\\in\\mathbb{C}^m\\setminus\\{0\\}$，都有 $$\\det\\!\\left(\\frac{\\partial p'_k}{\\partial u_j}(u)\\right)_{1\\le k,j\\le m}\\ne 0.$$",
+          "title": "奇数周期谱不变量零点集中非零点的正则性（Faust 等人的猜想 3）",
+          "value": "这一子问考察奇数周期下，与零势 Floquet 等谱的每个非零反对称势是否都是专化谱不变量方程组的单根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Faust",
+          "Leo Friedman",
+          "Gavin O’Malley",
+          "Rolando Ramos",
+          "Aaryan Sharma"
+        ],
+        "locator": "§5, Conjecture 3, odd-period clause, p. 11 (PDF p. 11).",
+        "path": "README.md",
+        "prior_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the odd-period clause in Conjecture 3. TrureTuring’s cited Lean result gives a nonzero point of the specialized zero set with singular generator Jacobian at period 15.",
+        "revision": "14c1f5f172564fe8066b49223c3df8c1ee7f22c3",
+        "sha256": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561"
+      },
+      "state": "preparing",
+      "target_digest": "d64d54f3ce4d57531825892497779f1a9d293f2aac25c53e17d502899a9db7fb"
+    }
+  }
 }
