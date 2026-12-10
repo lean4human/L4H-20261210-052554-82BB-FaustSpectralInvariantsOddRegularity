@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd period $q=2m+1>3$, every nonzero point of the specialized spectral-invariant zero set $V(I')$ is regular.",
+      "id": "period-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∀ u : Fin m → ℂ, u ≠ 0 → InVariety m u → IsRegularPoint m u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a potential $W$, let $L_W=L_W(1)$ be the Floquet matrix with diagonal $W$, entries $1$ between cyclically adjacent sites, and all other entries zero. Write $D_W(\\lambda)=\\det(L_W-\\lambda\\,\\mathrm{Id})$, with $D_0$ for the zero potential.",
+      "id": "floquet-and-characteristic-polynomial",
+      "lean_fragment": "def OddSpectralInvariants.floquetMatrix {R : Type*} [CommRing R] (n : ℕ)\n    (V : Fin n → R) : Matrix (Fin n) (Fin n) R :=\n  fun i j =>\n    if i = j then V i\n    else if (i.val + 1) % n = j.val ∨ (j.val + 1) % n = i.val then (1 : R)\n    else (0 : R)\n\nopen OddSpectralInvariants\n\n/-- The characteristic polynomial with the convention det(L - λ I). -/\nnoncomputable def OddSpectralInvariants.floquetCharPoly {R : Type*} [CommRing R] (n : ℕ)\n    (V : Fin n → R) : Polynomial R :=\n  ((floquetMatrix n V).map (Polynomial.C (R := R)) -\n    (Polynomial.X : Polynomial R) • (1 : Matrix (Fin n) (Fin n) (Polynomial R))).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the antisymmetric potential $U=(u_1,\\ldots,u_m,0,-u_m,\\ldots,-u_1)$, where $u_1,\\ldots,u_m$ are indeterminates over $\\mathbb C$.",
+      "id": "odd-antisymmetric-specialization",
+      "lean_fragment": "noncomputable def OddSpectralInvariants.specializedPotential (m : ℕ) :\n    Fin (2 * m + 1) → MvPolynomial (Fin m) ℂ := fun j =>\n  if h : j.val < m then X ⟨j.val, h⟩\n  else if h' : j.val = m then 0\n  else -X ⟨2 * m - j.val, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $$\\zeta_U(\\lambda)=D_U(\\lambda)-D_0(\\lambda),\\qquad p'_k=(-1)^{q+k}[\\lambda^{q-2k}]\\zeta_U\\quad(1\\le k\\le m),\\qquad I'=\\langle p'_1,\\ldots,p'_m\\rangle\\subseteq\\mathbb{C}[u_1,\\ldots,u_m].$$",
+      "id": "difference-and-generators",
+      "lean_fragment": "noncomputable def OddSpectralInvariants.zeta (m : ℕ) : Polynomial (MvPolynomial (Fin m) ℂ) :=\n  floquetCharPoly (2 * m + 1) (specializedPotential m) -\n    floquetCharPoly (2 * m + 1) (fun _ => 0)\n\n/-- The k-th generator of the specialized ideal for 1 ≤ k ≤ m. -/\nnoncomputable def OddSpectralInvariants.pPrime (m : ℕ) (k : ℕ) : MvPolynomial (Fin m) ℂ :=\n  (-1) ^ (2 * m + 1 + k) * (zeta m).coeff (2 * m + 1 - 2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $u\\in\\mathbb{C}^m\\setminus\\{0\\}$ at which the $m$ generators $p'_1,\\ldots,p'_m$ vanish",
+      "id": "common-zero-hypothesis",
+      "lean_fragment": "def OddSpectralInvariants.InVariety (m : ℕ) (u : Fin m → ℂ) : Prop :=\n  ∀ k ∈ Finset.Icc 1 m, eval u (pPrime m k) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Regularity uses the Jacobian of these $m$ generators of the defining ideal $I'$.",
+      "id": "regularity-of-the-defining-ideal",
+      "lean_fragment": "noncomputable def OddSpectralInvariants.jacobianAt (m : ℕ) (u : Fin m → ℂ) :\n    Matrix (Fin m) (Fin m) ℂ :=\n  fun k j => eval u (pderiv j (pPrime m (k.val + 1)))\n\n/-- Regularity at a point of the specialized zero set. -/\ndef OddSpectralInvariants.IsRegularPoint (m : ℕ) (u : Fin m → ℂ) : Prop :=\n  (jacobianAt m u).det ≠ 0\n\n/-- The odd-period clause of Conjecture 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∀ u : Fin m → ℂ, u ≠ 0 → InVariety m u → IsRegularPoint m u",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14c1f5f172564fe8066b49223c3df8c1ee7f22c3",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the specialized characteristic-polynomial coefficients over the complex numbers and expresses the conjecture by the nonvanishing of their square Jacobian at each nonzero common zero.",
+      "credit": "Matthew Faust, Leo Friedman, Gavin O’Malley, Rolando Ramos, and Aaryan Sharma proposed Conjecture 3 in arXiv:2602.08304v1. The separately cited TrureTuring declaration gives the period-fifteen refutation of its odd clause.",
+      "motivation": "The authors’ computations for small odd periods suggested that the nonzero solutions of the antisymmetric Floquet isospectrality equations are simple. The conjecture asks whether this persists for every odd period in scope.",
+      "statement": "For every odd period $q=2m+1>3$, every nonzero point of the specialized spectral-invariant zero set $V(I')$ is regular. Equivalently, for every $u\\in\\mathbb{C}^m\\setminus\\{0\\}$ at which the $m$ generators $p'_1,\\ldots,p'_m$ vanish, $$\\det\\!\\left(\\frac{\\partial p'_k}{\\partial u_j}(u)\\right)_{1\\le k,j\\le m}\\ne 0.$$",
+      "title": "Regularity of Nonzero Odd-Period Spectral-Invariant Points (Faust et al., Conjecture 3)"
+    },
+    "zh": {
+      "contribution": "冻结目标在复数域上取专化特征多项式的系数，用生成元的方形雅可比矩阵在每个非零共同零点处的行列式非零表达猜想。",
+      "credit": "Matthew Faust、Leo Friedman、Gavin O’Malley、Rolando Ramos 和 Aaryan Sharma 在 arXiv:2602.08304v1 中提出猜想 3。另引的 TrureTuring 声明以周期 15 否证其奇数周期子问。",
+      "motivation": "论文对几个较小奇数周期的计算显示，与零势 Floquet 等谱的非零反对称势对应于专化方程组的单根。作者由此猜想这一性质对范围内的每个奇数周期成立。",
+      "statement": "对每个奇数周期 $q=2m+1>3$，专化谱不变量理想的零点集 $V(I')$ 中每个非零点都是正则点。等价地，对任意使 $m$ 个生成元 $p'_1,\\ldots,p'_m$ 同时为零的 $u\\in\\mathbb{C}^m\\setminus\\{0\\}$，都有 $$\\det\\!\\left(\\frac{\\partial p'_k}{\\partial u_j}(u)\\right)_{1\\le k,j\\le m}\\ne 0.$$",
+      "title": "奇数周期谱不变量零点集中非零点的正则性（Faust 等人的猜想 3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052554-82BB-FaustSpectralInvariantsOddRegularity",
+  "review_scope": {
+    "boundary_cases": "The first retained odd period is five. For q = 3 the only specialized equation is u₁² = 0, so the excluded size has no nonzero solutions. The origin is excluded for every retained period.",
+    "correspondence": {
+      "conclusion": "The determinant of the matrix of first partial derivatives of the m generators, evaluated at u with rows indexed by equations and columns by coordinates, is nonzero.",
+      "correspondence": "Lean reindexes sites and variables with Fin, uses k.val + 1 for the paper’s one-based equation index, tests all equations with InVariety, and expresses scheme regularity at a zero-dimensional point via IsRegularPoint.",
+      "definitions": "Section 2 gives the cyclic Floquet matrix at multiplier one and det(L−λI). Section 4 gives the odd antisymmetric specialization, the characteristic-polynomial difference coefficients and the ideal they generate.",
+      "hypotheses": "Given any odd period q above three and any u in the complex coordinate space of dimension m = (q−1)/2, impose u ≠ 0 and simultaneous vanishing of every specialized generator.",
+      "reviewer": "site-review-5tWWdwRAXHInXDv_c5WfxHkA1uuD9QL2nLxT5cENs_0",
+      "scope": "The requested proposition is the positive universal odd-period clause. The even-period symmetry orbit and the origin multiplicity are separate questions in the same source.",
+      "source_statement": "Section 5, Conjecture 3, page 11 asks whether the nonzero points of V(I′) are all regular in odd periods. The preceding sentence calls it a refinement of Conjecture 1."
+    },
+    "dependencies": "The source identification uses Section 2 and equation (3), Section 4 and Corollary 4.7, the defining-ideal convention on page 7, and the Jacobian description of the tangent space of the specialized zero-dimensional scheme.",
+    "domains": "The period parameter is m in ℕ with m ≥ 2, the ambient coordinates are Fin m → ℂ, and the potential is q-periodic in the sense of invariance under qℤ.",
+    "nonvacuity": "Table 2 gives four nonzero points for period five. The fixed upstream refutation supplies a nonzero point that satisfies all generator equations at period fifteen.",
+    "preparer": "site-publication-14c1f5f172564fe8066b49223c3df8c1ee7f22c3",
+    "reviewer": "site-review-5tWWdwRAXHInXDv_c5WfxHkA1uuD9QL2nLxT5cENs_0",
+    "source_sha256": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561",
+    "target_digest": "d64d54f3ce4d57531825892497779f1a9d293f2aac25c53e17d502899a9db7fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Faust",
+      "Leo Friedman",
+      "Gavin O’Malley",
+      "Rolando Ramos",
+      "Aaryan Sharma"
+    ],
+    "locator": "§5, Conjecture 3, odd-period clause, p. 11 (PDF p. 11).",
+    "path": "README.md",
+    "prior_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the odd-period clause in Conjecture 3. TrureTuring’s cited Lean result gives a nonzero point of the specialized zero set with singular generator Jacobian at period 15.",
+    "revision": "14c1f5f172564fe8066b49223c3df8c1ee7f22c3",
+    "sha256": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561"
+  },
+  "source_digest": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561",
+  "sources": {
+    "README.md": {
+      "sha256": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nFaust, Friedman, O'Malley, Ramos and Sharma, arXiv:2602.08304v1.\nThe cyclic Floquet matrix is on p. 3 and the specialized generators are on pp. 8–9.\nConjecture 3 on p. 11 asks about regularity at nonzero points for odd periods.\nHere q = 2m + 1 > 3 is a period of the potential.\n-/\n\nopen MvPolynomial\n\n/-- The Floquet matrix at z = 1. -/\ndef OddSpectralInvariants.floquetMatrix {R : Type*} [CommRing R] (n : ℕ)\n    (V : Fin n → R) : Matrix (Fin n) (Fin n) R :=\n  fun i j =>\n    if i = j then V i\n    else if (i.val + 1) % n = j.val ∨ (j.val + 1) % n = i.val then (1 : R)\n    else (0 : R)\n\nopen OddSpectralInvariants\n\n/-- The characteristic polynomial with the convention det(L - λ I). -/\nnoncomputable def OddSpectralInvariants.floquetCharPoly {R : Type*} [CommRing R] (n : ℕ)\n    (V : Fin n → R) : Polynomial R :=\n  ((floquetMatrix n V).map (Polynomial.C (R := R)) -\n    (Polynomial.X : Polynomial R) • (1 : Matrix (Fin n) (Fin n) (Polynomial R))).det\n\n/-- The odd antisymmetric potential in m indeterminates. -/\nnoncomputable def OddSpectralInvariants.specializedPotential (m : ℕ) :\n    Fin (2 * m + 1) → MvPolynomial (Fin m) ℂ := fun j =>\n  if h : j.val < m then X ⟨j.val, h⟩\n  else if h' : j.val = m then 0\n  else -X ⟨2 * m - j.val, by omega⟩\n\n/-- The difference between the specialized and zero-potential characteristic polynomials. -/\nnoncomputable def OddSpectralInvariants.zeta (m : ℕ) : Polynomial (MvPolynomial (Fin m) ℂ) :=\n  floquetCharPoly (2 * m + 1) (specializedPotential m) -\n    floquetCharPoly (2 * m + 1) (fun _ => 0)\n\n/-- The k-th generator of the specialized ideal for 1 ≤ k ≤ m. -/\nnoncomputable def OddSpectralInvariants.pPrime (m : ℕ) (k : ℕ) : MvPolynomial (Fin m) ℂ :=\n  (-1) ^ (2 * m + 1 + k) * (zeta m).coeff (2 * m + 1 - 2 * k)\n\n/-- A common zero of the generators of the specialized ideal. -/\ndef OddSpectralInvariants.InVariety (m : ℕ) (u : Fin m → ℂ) : Prop :=\n  ∀ k ∈ Finset.Icc 1 m, eval u (pPrime m k) = 0\n\n/-- The Jacobian of the generators, with rows indexed by k = 1, …, m. -/\nnoncomputable def OddSpectralInvariants.jacobianAt (m : ℕ) (u : Fin m → ℂ) :\n    Matrix (Fin m) (Fin m) ℂ :=\n  fun k j => eval u (pderiv j (pPrime m (k.val + 1)))\n\n/-- Regularity at a point of the specialized zero set. -/\ndef OddSpectralInvariants.IsRegularPoint (m : ℕ) (u : Fin m → ℂ) : Prop :=\n  (jacobianAt m u).det ≠ 0\n\n/-- The odd-period clause of Conjecture 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∀ u : Fin m → ℂ, u ≠ 0 → InVariety m u → IsRegularPoint m u\n",
+    "state": "preparing",
+    "target_digest": "d64d54f3ce4d57531825892497779f1a9d293f2aac25c53e17d502899a9db7fb"
+  },
+  "target_id": "proposition"
+}

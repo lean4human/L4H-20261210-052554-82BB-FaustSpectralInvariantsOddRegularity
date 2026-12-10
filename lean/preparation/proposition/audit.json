@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first period retained is five. The source starts its cycle presentation at three, and the sole specialized generator at q = 3 is u₁², so there is no nonzero common zero there.",
+      "clause": "period-domain",
+      "conclusion": "For each eligible pair m and u the implication asserts IsRegularPoint, whose determinant comparison is inequality to zero.",
+      "definitions": "A q-periodic potential is constant on residue classes modulo q, and its values are represented on the finite cycle.",
+      "dependencies": "Section 1 defines periodicity by invariance under the stated subgroup, and Section 5 expressly presents the odd claim as a refinement of Conjecture 1.",
+      "hypotheses": "The target requires m at least two, the point u to be nonzero, and all specialized generators to vanish at u.",
+      "nonvacuity": "Table 2 on page 11 reports four nonzero points for n = 5. The universal implication therefore has eligible inputs.",
+      "quantifiers": "The universally quantified natural m ranges over every odd q above three by q = 2m + 1, and u then ranges over every complex m-tuple.",
+      "scope_and_credit": "The period quantifier is for the odd clause proposed by Faust, Friedman, O’Malley, Ramos, and Sharma. The other two clauses have different conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cyclic test includes the pair of first and last sites, and m at least two keeps the cycle away from one- and two-site conventions.",
+      "clause": "floquet-and-characteristic-polynomial",
+      "conclusion": "These definitions produce precisely the two characteristic polynomials whose difference enters the specialized invariants.",
+      "definitions": "The diagonal is W and the cyclic neighbor test puts one at adjacent off-diagonal entries. The polynomial determinant subtracts λ times the identity.",
+      "dependencies": "Section 2 page 3 reduces to z = 1 and equation (3) fixes det(L − λI). The target uses Mathlib matrices, coefficients and polynomial determinant.",
+      "hypotheses": "The target applies this matrix at n = 2m + 1 at least five, where the two neighbors are distinct and the corner edges at multiplier one are present.",
+      "nonvacuity": "Both zero and symbolic specialized potentials can be supplied to the matrix at each retained size, including the cycle of length five.",
+      "quantifiers": "The matrix uses all pairs of sites in Fin n and the polynomial definition applies uniformly to the chosen potential and to the zero potential.",
+      "scope_and_credit": "This matrix and sign convention are from the five paper authors and are used here for the one-dimensional odd-period specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j = m the center is zero. For m < j ≤ 2m, 2m − j ranges from m − 1 down to zero, including both endpoints.",
+      "clause": "odd-antisymmetric-specialization",
+      "conclusion": "Evaluating the specialization at u gives the precise odd antisymmetric potential used in Section 4 to form the equations.",
+      "definitions": "The first m sites carry the variables, site m in zero-based indexing carries zero, and the last m sites carry the negatives of the variables in reverse order.",
+      "dependencies": "Section 4 page 8 supplies the specialization and the Lean definition uses Mathlib multivariate indeterminates over the complex numbers.",
+      "hypotheses": "The potential is complex and reflection reverses its sign. The first m coordinates are freely chosen before the common-zero condition is imposed.",
+      "nonvacuity": "The first m entries recover u itself, so a nonzero u yields a nonzero potential and this hypothesis does not force any individual coordinate to be nonzero.",
+      "quantifiers": "For each natural m in range the construction uses exactly m independent variables indexed by Fin m and assigns every site in Fin (2m + 1).",
+      "scope_and_credit": "The authors’ odd antisymmetry convention is preserved in the frozen definition, including the location of the central zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = m the extracted exponent q−2k is one. Throughout the generator range subtraction on natural numbers gives the ordinary positive exponent.",
+      "clause": "difference-and-generators",
+      "conclusion": "The resulting pPrime terms are the generators of I′ used in both the zero-set hypothesis and the derivative matrix.",
+      "definitions": "Zeta is the full difference of characteristic polynomials before coefficient extraction. Each generator is obtained with the sign (−1) to the power q+k.",
+      "dependencies": "Section 2 defines the characteristic-polynomial difference, and Section 4 gives the vanishing alternate coefficients and defines the specialized generators.",
+      "hypotheses": "The polynomial variable λ is separate from the m complex potential coordinates, and the retained generators use the odd potential specialization.",
+      "nonvacuity": "The specialized system has m equations and m coordinates. Corollary 4.7 records finite positive degree, and Table 2 gives eligible nonzero points.",
+      "quantifiers": "For each m, the defining equations are indexed by exactly the integers k from one through m.",
+      "scope_and_credit": "The paper authors define the ideal generated by these polynomials. This reproduction of its equations is used for the first part of Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint equations k = 1 and k = m are imposed. The origin is excluded by the target quantifier after forming the same original zero set.",
+      "clause": "common-zero-hypothesis",
+      "conclusion": "The entire generator vanishing condition is the antecedent for the regularity implication at the specified point.",
+      "definitions": "InVariety is polynomial evaluation of the generators at u, which gives the same common zero set as vanishing of all elements of their ideal.",
+      "dependencies": "The zero-set interpretation uses Section 4 and the elementary fact that polynomial evaluation respects sums and products of ideal generators.",
+      "hypotheses": "The point is a complex m-tuple and must be nonzero by the outer hypothesis in wishpool_target_prop. The zero equations themselves also hold at the origin.",
+      "nonvacuity": "The initial odd case in Table 2 has nonzero common zeros and the pinned result explicitly supplies one at m = 7.",
+      "quantifiers": "For any fixed m and u the condition requires a vanishing equation for every k in the inclusive range from one through m.",
+      "scope_and_credit": "The zero set comes from the specialized ideal of the authors and the claim concerns each such point individually.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The checked conclusion concerns nonzero points. The origin and even-period singularity statements of Conjecture 3 are separately quantified clauses.",
+      "clause": "regularity-of-the-defining-ideal",
+      "conclusion": "The square Jacobian has zero kernel exactly when its determinant is nonzero. This is equivalent to the local scheme ring having length one at u.",
+      "definitions": "Formal partial derivatives in each coordinate are evaluated at u. Their common kernel is the tangent space of the scheme defined by I′ at that complex point.",
+      "dependencies": "The Jacobian tangent-space criterion and the zero-dimensional local-ring criterion apply to the paper’s defining ideal. The frozen Lean target defines the determinant predicate directly.",
+      "hypotheses": "The paper uses the defining ideal and Corollary 4.7 gives dimension zero. With this dimension, regularity is equivalent to a zero tangent space.",
+      "nonvacuity": "The predicate can distinguish ranks at actual common zeros. The cited result at q = 15 supplies a nonzero common zero with determinant zero.",
+      "quantifiers": "For each qualifying u, both indices of the square Jacobian run over all m choices. The row index k.val + 1 recovers the printed generator index.",
+      "scope_and_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the regularity clause. The fixed TrureTuring result refutes that clause in the determinant formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "838d2467b78651bc0c3df984c294d4e21f43a976f375a759032396725f2ce71f",
+  "repository": "lean4human/L4H-20261210-052554-82BB-FaustSpectralInvariantsOddRegularity",
+  "reviewer_operation": "site-review-5tWWdwRAXHInXDv_c5WfxHkA1uuD9QL2nLxT5cENs_0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript registers the first, odd-period clause of Conjecture 3. The six checked clauses cover its entire range, its Floquet and polynomial constructions, its antisymmetric coordinates, every defining equation, the nonzero common-zero hypothesis, and the determinant conclusion. The paper’s preceding refinement sentence supplies the q > 3 range from Conjecture 1. Corollary 4.7 and the defining-ideal convention identify regularity with a zero scheme tangent space, hence an invertible square generator Jacobian. The clause asserts the positive universal proposition for a period q. The even-period orbit and the origin multiplicity are separately stated in the paper and lie outside this registered question.",
+  "source_digest": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561",
+  "target_id": "proposition"
+}
