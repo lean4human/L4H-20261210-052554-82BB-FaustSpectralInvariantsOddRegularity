@@ -24,6 +24,30 @@
           "value": "这一子问考察奇数周期下，与零势 Floquet 等谱的每个非零反对称势是否都是专化谱不变量方程组的单根。"
         }
       },
+      "review": {
+        "boundary_cases": "The first retained odd period is five. For q = 3 the only specialized equation is u₁² = 0, so the excluded size has no nonzero solutions. The origin is excluded for every retained period.",
+        "correspondence": {
+          "conclusion": "The determinant of the matrix of first partial derivatives of the m generators, evaluated at u with rows indexed by equations and columns by coordinates, is nonzero.",
+          "correspondence": "Lean reindexes sites and variables with Fin, uses k.val + 1 for the paper’s one-based equation index, tests all equations with InVariety, and expresses scheme regularity at a zero-dimensional point via IsRegularPoint.",
+          "definitions": "Section 2 gives the cyclic Floquet matrix at multiplier one and det(L−λI). Section 4 gives the odd antisymmetric specialization, the characteristic-polynomial difference coefficients and the ideal they generate.",
+          "hypotheses": "Given any odd period q above three and any u in the complex coordinate space of dimension m = (q−1)/2, impose u ≠ 0 and simultaneous vanishing of every specialized generator.",
+          "reviewer": "site-review-5tWWdwRAXHInXDv_c5WfxHkA1uuD9QL2nLxT5cENs_0",
+          "scope": "The requested proposition is the positive universal odd-period clause. The even-period symmetry orbit and the origin multiplicity are separate questions in the same source.",
+          "source_statement": "Section 5, Conjecture 3, page 11 asks whether the nonzero points of V(I′) are all regular in odd periods. The preceding sentence calls it a refinement of Conjecture 1."
+        },
+        "dependencies": "The source identification uses Section 2 and equation (3), Section 4 and Corollary 4.7, the defining-ideal convention on page 7, and the Jacobian description of the tangent space of the specialized zero-dimensional scheme.",
+        "domains": "The period parameter is m in ℕ with m ≥ 2, the ambient coordinates are Fin m → ℂ, and the potential is q-periodic in the sense of invariance under qℤ.",
+        "evidence": {
+          "audit_sha256": "9598d51171679843375be36024c8286bca506ae08f4ac550e3162afc986c84a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "838d2467b78651bc0c3df984c294d4e21f43a976f375a759032396725f2ce71f"
+        },
+        "nonvacuity": "Table 2 gives four nonzero points for period five. The fixed upstream refutation supplies a nonzero point that satisfies all generator equations at period fifteen.",
+        "preparer": "site-publication-14c1f5f172564fe8066b49223c3df8c1ee7f22c3",
+        "reviewer": "site-review-5tWWdwRAXHInXDv_c5WfxHkA1uuD9QL2nLxT5cENs_0",
+        "source_sha256": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561",
+        "target_digest": "d64d54f3ce4d57531825892497779f1a9d293f2aac25c53e17d502899a9db7fb"
+      },
       "source": {
         "authors": [
           "Matthew Faust",
@@ -38,7 +62,7 @@
         "revision": "14c1f5f172564fe8066b49223c3df8c1ee7f22c3",
         "sha256": "e778337e88d287c8fee679bfa6afb27cabba89a1164c5b2548f7eab0a000e561"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d64d54f3ce4d57531825892497779f1a9d293f2aac25c53e17d502899a9db7fb"
     }
   }
